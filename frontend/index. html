@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>چاودێری زێر و دراوەکان</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --buy: #16a34a;
+      --sell: #dc2626;
+      --wait: #475569;
+      --delayed: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .topbar h1 { font-size: 1.1rem; margin: 0; }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    select, button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+    }
+    button { cursor: pointer; }
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .BUY { background: var(--buy); }
+    .SELL { background: var(--sell); }
+    .WAIT { background: var(--wait); }
+    .DELAYED { background: var(--delayed); }
+    .pos { color: #4ade80; }
+    .neg { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>چاودێری XAU/USD و دراوەکان</h1>
+    <div class="controls">
+      <select id="tfFilter" aria-label="فلتەری تایمفرەیم">
+        <option value="ALL">هەموو کاتەکان</option>
+        <option value="1m">1m</option>
+        <option value="5m">5m</option>
+      </select>
+      <button id="refreshBtn" type="button">نوێکردنەوە</button>
+    </div>
+  </div>
+
+  <div class="meta" id="metaText">دوایین نوێکردنەوە: —</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>جوت</th>
+          <th>نرخ</th>
+          <th>24h %</th>
+          <th>کات</th>
+          <th>EMA</th>
+          <th>RSI (14)</th>
+          <th>Spread</th>
+          <th>دۆخ</th>
+        </tr>
+      </thead>
+      <tbody id="watchlistBody"></tbody>
+    </table>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
