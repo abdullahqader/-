@@ -1,0 +1,63 @@
+const DATA_URL = "../data/watchlist.json";
+const STALE_MINUTES = 15;
+
+const bodyEl = document.getElementById("watchlistBody");
+const metaEl = document.getElementById("metaText");
+const tfFilterEl = document.getElementById("tfFilter");
+const refreshBtn = document.getElementById("refreshBtn");
+
+let latestData = null;
+
+function isDelayed(isoString) {
+  const ts = Date.parse(isoString);
+  if (Number.isNaN(ts)) return true;
+  return (Date.now() - ts) > STALE_MINUTES * 60 * 1000;
+}
+
+function renderRows() {
+  if (!latestData || !Array.isArray(latestData.items)) return;
+
+  const selectedTf = tfFilterEl.value;
+  const rows = latestData.items.filter(
+    (item) => selectedTf === "ALL" || item.timeframe === selectedTf
+  );
+
+  bodyEl.innerHTML = rows.map((item) => {
+    const delayed = isDelayed(item.last_candle_utc) || item.signal === "DELAYED";
+    const status = delayed ? "DELAYED" : item.signal;
+    const pct = Number(item.change_24h_pct ?? 0);
+    const pctClass = pct > 0 ? "pos" : pct < 0 ? "neg" : "";
+
+    return `
+      <tr>
+        <td><strong>${item.symbol}</strong></td>
+        <td>${item.price}</td>
+        <td class="${pctClass}">${pct > 0 ? "+" : ""}${pct}%</td>
+        <td>${item.timeframe}</td>
+        <td>${item.ema_trend}</td>
+        <td>${item.rsi_14}</td>
+        <td>${item.spread_status}</td>
+        <td><span class="badge ${status}">${status}</span></td>
+      </tr>
+    `;
+  }).join("");
+
+  metaEl.textContent = `دوایین نوێکردنەوە (UTC): ${latestData.generated_at_utc}`;
+}
+
+async function loadWatchlist() {
+  try {
+    const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    latestData = await res.json();
+    renderRows();
+  } catch (err) {
+    metaEl.textContent = `هەڵە لە خوێندنەوەی داتا: ${err.message}`;
+  }
+}
+
+tfFilterEl.addEventListener("change", renderRows);
+refreshBtn.addEventListener("click", loadWatchlist);
+
+loadWatchlist();
+setInterval(loadWatchlist, 60_000);
