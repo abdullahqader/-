@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-18T11:45:00Z",
+  "timeframe_default": "5m",
+  "items": [
+    {
+      "symbol": "XAU/USD",
+      "price": 2718.40,
+      "change_24h_pct": 0.65,
+      "timeframe": "5m",
+      "ema_trend": "Bullish",
+      "rsi_14": 58.2,
+      "spread_status": "Normal",
+      "signal": "BUY",
+      "last_candle_utc": "2026-12-18T11:40:00Z"
+    },
+    {
+      "symbol": "EUR/USD",
+      "price": 1.0482,
+      "change_24h_pct": -0.18,
+      "timeframe": "5m",
+      "ema_trend": "Neutral",
+      "rsi_14": 49.0,
+      "spread_status": "Low",
+      "signal": "WAIT",
+      "last_candle_utc": "2026-12-18T11:40:00Z"
+    },
+    {
+      "symbol": "GBP/USD",
+      "price": 1.2695,
+      "change_24h_pct": 0.12,
+      "timeframe": "1m",
+      "ema_trend": "Bearish",
+      "rsi_14": 34.5,
+      "spread_status": "High",
+      "signal": "DELAYED",
+      "last_candle_utc": "2026-12-18T11:10:00Z"
+    }
+  ]
+}
